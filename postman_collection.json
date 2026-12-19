@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "ERP Management System (MERN)",
+    "description": "Complete Postman collection for the ERP Management System REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@erp.com\",\n  \"password\": \"password123\"\n}" },
+            "url": "{{baseUrl}}/api/login"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"new@erp.com\",\n  \"password\": \"password123\",\n  \"role\": \"Sales\"\n}" },
+            "url": "{{baseUrl}}/api/register"
+          }
+        },
+        {
+          "name": "Get Users (Admin Only)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users?page=1" }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List Products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&search=" } },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Scanner\",\n  \"SKU\": \"SKU-9001\",\n  \"price\": 99.99,\n  \"stock\": 50,\n  \"reorderLevel\": 10\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers & Suppliers",
+      "item": [
+        { "name": "List Customers", "request": { "method": "GET", "url": "{{baseUrl}}/api/customers?page=1" } },
+        { "name": "List Suppliers", "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers?page=1" } }
+      ]
+    },
+    {
+      "name": "Orders & GRN",
+      "item": [
+        { "name": "List Sales Orders", "request": { "method": "GET", "url": "{{baseUrl}}/api/sales-orders?page=1" } },
+        { "name": "List Purchase Orders", "request": { "method": "GET", "url": "{{baseUrl}}/api/purchase-orders?page=1" } },
+        { "name": "List GRNs", "request": { "method": "GET", "url": "{{baseUrl}}/api/grn?page=1" } }
+      ]
+    },
+    {
+      "name": "Invoices & Dashboard",
+      "item": [
+        { "name": "List Invoices", "request": { "method": "GET", "url": "{{baseUrl}}/api/invoices?page=1" } },
+        { "name": "Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard/stats" } }
+      ]
+    }
+  ]
+}
